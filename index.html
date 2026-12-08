@@ -1,495 +1,394 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sitaron Ki Kahani 💌</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A little universe, made just for you</title>
+<meta name="theme-color" content="#0a0e27">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --night-deep: #2b0a1c;
-    --night: #451428;
-    --night-soft: #6b1f3a;
-    --card: rgba(107, 31, 58, 0.55);
-    --card-border: rgba(255, 159, 184, 0.35);
-    --gold: #ff9fb8;
-    --gold-soft: #ff7aa2;
-    --blush: #ffcad4;
-    --cream: #fff3ee;
-    --muted: rgba(255, 243, 238, 0.75);
-  }
-
-  *{ box-sizing: border-box; margin:0; padding:0; }
-
-  html,body{
-    height:100%;
-    font-family:'Nunito', sans-serif;
-    background: radial-gradient(ellipse at 20% -10%, var(--night-soft) 0%, var(--night) 45%, var(--night-deep) 100%);
-    color: var(--cream);
-    overflow:hidden;
-  }
-
-  h1,h2,h3{
-    font-family:'Playfair Display', serif;
-    font-weight:600;
-  }
-
-  em.script{
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  /* ---------- starfield ---------- */
-  #starfield{ position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-  .star{
-    position:absolute; border-radius:50%;
-    background: var(--cream);
-    animation: twinkle ease-in-out infinite;
-  }
-  @keyframes twinkle{
-    0%,100%{ opacity:0.15; }
-    50%{ opacity:0.9; }
-  }
-  .shooting-star{
-    position:absolute; width:2px; height:2px; background: var(--gold);
-    box-shadow: 0 0 6px 1px var(--gold);
-    border-radius:50%;
-    animation: shoot 2.4s linear forwards;
-  }
-  .shooting-star::before{
-    content:''; position:absolute; top:0; left:0;
-    width:90px; height:1px;
-    background: linear-gradient(90deg, var(--gold), transparent);
-    transform-origin: left center;
-    transform: rotate(180deg);
-  }
-  @keyframes shoot{
-    0%{ transform: translate(0,0); opacity:1; }
-    85%{ opacity:1; }
-    100%{ transform: translate(-420px, 260px); opacity:0; }
-  }
-
-  /* ---------- screens ---------- */
-  .screen{
-    position:fixed; inset:0;
-    display:flex; align-items:center; justify-content:center;
-    flex-direction:column; text-align:center;
-    padding: 40px 24px 40px;
-    opacity:0; pointer-events:none;
-    transform: translateY(20px) scale(0.985);
-    transition: opacity .6s ease, transform .6s ease;
-    z-index:1;
-    overflow-y:auto;
-  }
-  .screen.active{
-    opacity:1; pointer-events:auto; transform: translateY(0) scale(1);
-    z-index:2;
-  }
-
-  .card{
-    max-width: 540px; width:100%;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 22px;
-    padding: 42px 34px;
-    backdrop-filter: blur(6px);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-    margin: auto;
-  }
-
-  .eyebrow{
-    font-size: 0.78rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--gold-soft);
-    margin-bottom: 10px;
-    display:block;
-  }
-
-  h1.title, h2.title{
-    font-size: clamp(1.7rem, 5vw, 2.5rem);
-    color: var(--cream);
-    line-height:1.25;
-    margin-bottom: 20px;
-  }
-
-  p.lead{
-    font-size: 1.02rem;
-    line-height:1.85;
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-
-  .btn{
-    font-family:'Nunito', sans-serif;
-    font-weight:700;
-    font-size: 1rem;
-    padding: 13px 32px;
-    border-radius: 999px;
-    border: 1px solid var(--gold);
-    cursor:pointer;
-    background: linear-gradient(135deg, var(--gold), var(--gold-soft));
-    color: var(--night-deep);
-    box-shadow: 0 10px 26px rgba(255,122,162,0.35);
-    transition: transform .2s ease, box-shadow .2s ease;
-    margin-top: 12px;
-  }
-  .btn:hover{ transform: translateY(-3px) scale(1.03); box-shadow: 0 14px 32px rgba(255,122,162,0.45); }
-  .btn:active{ transform: translateY(0) scale(0.98); }
-  .btn:disabled{ opacity:0.6; cursor:not-allowed; transform:none; }
-
-  /* lists */
-  .story-list, .likes-list{ text-align:left; list-style:none; margin: 8px 0 18px; }
-  .story-list li, .likes-list li{
-    font-size: 1.02rem;
-    line-height:1.6;
-    padding: 10px 4px;
-    border-bottom: 1px solid rgba(255,159,184,0.18);
-    color: var(--cream);
-  }
-  .story-list li:last-child, .likes-list li:last-child{ border-bottom:none; }
-
-  /* photo */
-  .photo-frame{
-    width: 280px; height: 340px;
-    border-radius: 28px;
-    margin: 6px auto 22px;
-    border: 3px solid var(--gold);
-    box-shadow: 0 0 0 7px rgba(255,159,184,0.15), 0 20px 46px rgba(0,0,0,0.45);
-    background: linear-gradient(135deg, var(--night-soft), var(--night));
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    font-size:0.82rem; color: var(--muted); text-align:center; padding:10px;
-  }
-  .photo-frame img{ width:100%; height:100%; object-fit:cover; object-position: center top; display:block; }
-
-  /* question screen */
-  .question-buttons{
-    position:relative;
-    display:flex; gap:18px; justify-content:center; align-items:center;
-    margin-top: 26px;
-    min-height: 90px;
-  }
-  #noBtn{
-    position:relative;
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid rgba(255,243,238,0.35);
-    box-shadow:none;
-    transition: transform .18s ease, left .18s ease, top .18s ease;
-  }
-  #yesBtn{ transition: transform .3s ease; }
-
-  .madam{
-    font-size: clamp(1.7rem, 4.8vw, 2.3rem);
-    color: var(--gold);
-    margin-bottom: 14px;
-  }
-
-  /* final screen */
-  #heartWrap{ width: 150px; margin: 0 auto 10px; }
-  #heartPath{
-    fill:none; stroke: var(--gold); stroke-width:2.5;
-    stroke-linecap:round; stroke-linejoin:round;
-    stroke-dasharray: 620; stroke-dashoffset: 620;
-  }
-  #heartWrap.draw #heartPath{
-    animation: drawHeart 2s ease forwards;
-  }
-  @keyframes drawHeart{ to{ stroke-dashoffset:0; } }
-
-  .stanza{ margin-bottom: 16px; }
-  .stanza p{ line-height:1.9; }
-
-  #stardustLayer{ position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
-  .stardust{
-    position:absolute; top:-4%;
-    width:6px; height:6px; border-radius:50%;
-    opacity:0.9;
-    animation: fall linear forwards;
-  }
-  @keyframes fall{ to{ transform: translateY(112vh) translateX(20px); opacity:0; } }
-
-  .signature-line{ margin-top: 22px; font-size: 0.9rem; opacity:0.6; font-style:italic; }
-
-  /* message box */
-  .msg-box{
-    width:100%;
-    min-height: 110px;
-    background: rgba(0,0,0,0.18);
-    border: 1px solid rgba(255,159,184,0.35);
-    border-radius: 14px;
-    padding: 14px 16px;
-    color: var(--cream);
-    font-family:'Nunito', sans-serif;
-    font-size: 1rem;
-    line-height:1.6;
-    resize: vertical;
-    outline:none;
-    margin-top: 6px;
-  }
-  .msg-box::placeholder{ color: rgba(255,243,238,0.45); }
-  .msg-box:focus{ border-color: var(--gold); }
-
-  .msg-status{
-    margin-top: 10px;
-    font-size: 0.92rem;
-    min-height: 20px;
-    color: var(--gold-soft);
-  }
-
-  @media (max-width: 480px){
-    .card{ padding: 32px 22px; }
-    .photo-frame{ width: 230px; height: 290px; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    .star, .shooting-star, .stardust, #heartWrap.draw #heartPath{ animation: none !important; }
-  }
+*{box-sizing:border-box;margin:0}
+:root{--n:#0a0e27;--p:#f4b6c2;--b:#7a1f3d;--g:#e8c987;--c:#fdf3e7}
+html,body{height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#1d2152,#0a0e27 55%,#04060f);color:var(--c);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.2rem,8vw,4.4rem)}h2{font-size:clamp(1.7rem,5.5vw,2.8rem)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 110%,rgba(150,40,80,.6),transparent 70%);opacity:0;transition:opacity 2.5s}
+body.warm::before{opacity:1}
+#fx{position:fixed;inset:0;z-index:0}
+.ch{position:fixed;inset:0;z-index:2;display:none;opacity:0;transition:opacity .7s;overflow-y:auto;overflow-x:hidden;padding:74px 18px 90px;text-align:center}
+.ch.on{display:flex}.ch.show{opacity:1}.ch>*{margin:auto;max-width:100%}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(232,201,135,.28);border-radius:24px;padding:28px;box-shadow:0 12px 60px rgba(0,0,0,.45)}
+.box{max-width:620px}.box p{margin:14px 0;opacity:.9}
+.btn{background:linear-gradient(135deg,var(--b),#b8456b);color:var(--c);border:1px solid var(--g);padding:14px 28px;border-radius:40px;font:500 1rem Inter,sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(244,182,194,.28);transition:transform .3s,box-shadow .3s;margin-top:18px}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 40px rgba(244,182,194,.55)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+input{width:100%;max-width:340px;background:rgba(255,255,255,.08);border:1px solid rgba(232,201,135,.4);border-radius:40px;padding:14px 22px;color:var(--c);font:inherit;text-align:center;margin-top:14px}
+input::placeholder{color:rgba(253,243,231,.5)}
+.shake{animation:shk .45s}@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#err{color:var(--p);min-height:3em;font-size:.95rem}
+#moon{position:fixed;left:16px;top:52px;width:50px;height:50px;border-radius:50%;z-index:6;cursor:pointer;background:radial-gradient(circle at 35% 35%,#fffdf5,#f3e6c4 60%,#d9c590);box-shadow:0 0 30px 8px rgba(253,243,231,.35),0 0 120px 30px rgba(232,201,135,.2);transition:all 1s}
+body.door #moon{width:110px;height:110px;left:50%;top:9vh;margin-left:-55px}
+body.door #hud,body.door #love{display:none}
+#hud{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:14px;pointer-events:none}
+#dots{display:flex;gap:9px;pointer-events:auto}
+#dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.2);padding:0;cursor:pointer;font-size:19px;line-height:9px;color:var(--g);display:grid;place-items:center}
+#dots .ok{background:var(--p)}#dots .cur{background:none;text-shadow:0 0 12px var(--g),0 0 24px var(--g);width:19px}
+#dots button:disabled{cursor:default;opacity:.45}
+#mus,#love{position:fixed;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid rgba(232,201,135,.4);background:rgba(255,255,255,.09);backdrop-filter:blur(8px);color:var(--g);font-size:19px;cursor:pointer}
+#mus{right:14px;top:10px}#mus.mute{opacity:.45;text-decoration:line-through}
+#love{right:16px;bottom:18px;color:var(--p);animation:beat 2s infinite}
+@keyframes beat{50%{transform:scale(1.12);box-shadow:0 0 24px var(--p)}}
+#toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);z-index:9;opacity:0;transition:.5s;pointer-events:none;max-width:86vw;text-align:center;padding:14px 22px;border-radius:20px;background:rgba(40,12,30,.85);border:1px solid var(--g);font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:24px;background:rgba(4,6,15,.7);cursor:pointer}
+#modal.on{display:grid;animation:fi .5s}#modal .glass{max-width:460px;font:italic 1.55rem/1.4 'Cormorant Garamond',serif}#modal small{display:block;margin-top:16px;font:.8rem Inter;opacity:.5}
+@keyframes fi{from{opacity:0}}
+.age{font:600 clamp(4rem,18vw,8rem)/1 'Cormorant Garamond',serif;color:var(--g);text-shadow:0 0 30px var(--g),0 0 80px rgba(232,201,135,.5);animation:glow 3s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 15px var(--g),0 0 40px rgba(232,201,135,.3)}}
+#hb span{color:var(--p);font-style:italic}
+.bl{position:fixed;bottom:-130px;width:48px;height:60px;border-radius:50% 50% 48% 48%;opacity:.75;animation:rise linear infinite;z-index:1;pointer-events:none;box-shadow:inset -8px -8px 14px rgba(0,0,0,.18),0 0 20px currentColor}
+.bl::after{content:"";position:absolute;left:50%;top:100%;height:70px;width:1px;background:rgba(255,255,255,.3)}
+@keyframes rise{to{transform:translateY(-130vh) rotate(8deg)}}
+.sq{font:italic clamp(1.6rem,6vw,2.6rem)/1.3 'Cormorant Garamond',serif;animation:fio 2.8s forwards}
+@keyframes fio{0%{opacity:0;transform:translateY(12px)}20%,80%{opacity:1;transform:none}100%{opacity:0}}
+.you{animation:fi 1.5s}.you b{color:var(--p);text-shadow:0 0 30px var(--p)}
+.rail{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 8vw;width:100vw;margin:auto -18px}
+.pol,.lv{perspective:900px;cursor:pointer}
+.pol{flex:0 0 auto;scroll-snap-align:center;width:min(76vw,270px);height:390px;transform:rotate(var(--r))}
+.in{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.f .in{transform:rotateY(180deg)}
+.fr,.bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.fr{background:var(--c);color:#3b1a28}.fr h3{font-size:1.3rem;margin-top:12px}.fr p{font-size:.88rem;opacity:.75;line-height:1.4}.fr small{display:block;margin-top:6px;color:var(--b);font-size:.75rem}
+.ph{height:230px;background:linear-gradient(135deg,#f4b6c2,#e8c987);display:grid;place-items:center;color:#7a1f3d;font:italic 1.1rem 'Cormorant Garamond',serif;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}
+.bk{transform:rotateY(180deg);background:linear-gradient(160deg,#5c1530,#2a0f2e);border:1px solid var(--g);display:flex;flex-direction:column;justify-content:center;align-items:center;font:italic 1.3rem/1.4 'Cormorant Garamond',serif}.bk small{font:.7rem Inter;opacity:.5;margin-top:14px}
+.hint{font-size:.85rem;opacity:.6;margin-top:6px}
+#qz{width:min(94vw,560px)}#qz.swap{animation:sw .6s}@keyframes sw{from{opacity:0;transform:translateX(40px)}}
+.qd{display:flex;gap:8px;justify-content:center;margin-bottom:18px}.qd i{width:26px;height:4px;border-radius:4px;background:rgba(255,255,255,.2)}.qd .d{background:var(--p)}.qd .c{background:var(--g);box-shadow:0 0 10px var(--g)}
+.opts{display:grid;gap:11px;margin-top:20px}
+.opt{background:rgba(255,255,255,.07);border:1px solid rgba(232,201,135,.3);color:var(--c);padding:14px 18px;border-radius:16px;font:inherit;cursor:pointer;transition:.3s}
+.opt:hover{background:rgba(244,182,194,.18);transform:translateX(4px)}.opt.pick{background:linear-gradient(135deg,var(--b),#b8456b);border-color:var(--g)}
+.react{min-height:3.2em;margin-top:16px;font:italic 1.35rem/1.3 'Cormorant Garamond',serif;color:var(--p)}
+#lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;max-width:860px;width:100%;justify-items:center;margin-top:20px}
+.lv{width:158px;height:216px;animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.lv .fr,.lv .bk{border-radius:80px 80px 18px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:18px 14px;background:linear-gradient(170deg,hsla(var(--h),70%,60%,.28),rgba(20,10,40,.7));border:1px solid hsl(var(--h),65%,75%);color:var(--c);backdrop-filter:blur(6px)}
+.lv .fr b{font:600 3.2rem/1 'Cormorant Garamond',serif;color:hsl(var(--h),80%,80%);text-shadow:0 0 20px hsl(var(--h),80%,70%)}.lv .fr h3{font-size:1.2rem}
+.lv .bk{transform:rotateY(180deg)}.lv .bk p{font:italic .98rem/1.35 'Cormorant Garamond',serif;font-weight:600}
+#sky{position:relative;width:min(96vw,720px);height:58vh;min-height:360px}
+.sec{position:absolute;border:0;background:none;color:var(--g);font-size:34px;cursor:pointer;text-shadow:0 0 14px var(--g),0 0 34px var(--g);animation:tw 2.6s infinite alternate;padding:10px}
+.sec.hid{font-size:15px;opacity:.18;animation:none}.sec.hid:hover,.sec.hid:active{opacity:1}
+.sec.open{color:var(--p);text-shadow:0 0 14px var(--p)}.sec.pulse{animation:pu .4s}
+@keyframes tw{to{transform:scale(.75);opacity:.6}}@keyframes pu{50%{transform:scale(1.5)}}
+.env{position:relative;width:min(80vw,320px);height:210px;cursor:pointer;margin:auto}
+.env .back,.env .front{position:absolute;inset:0;border-radius:8px;background:#c9546f}.env .front{background:linear-gradient(135deg,#e8788f,#b8456b);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
+.env .flap{position:absolute;left:0;right:0;top:0;height:110px;background:#a83a5c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:4}
+.env .pp{position:absolute;left:12px;right:12px;bottom:10px;height:170px;background:var(--c);border-radius:5px;z-index:2;transition:transform 1.1s .8s}
+.env .seal{position:absolute;left:50%;top:92px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(#e0405f,#7a1f3d);z-index:5;transition:opacity .4s;box-shadow:0 0 14px #e0405f}
+.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .pp{transform:translateY(-120px)}.env.open .seal{opacity:0}
+.paper{max-width:640px;width:100%;text-align:left;background:rgba(253,243,231,.95);color:#3b1a28;border-color:#e8c987;font:1.3rem/1.65 'Cormorant Garamond',serif;font-weight:500;padding:34px 28px}
+.paper p{margin:0 0 .9em}.paper p:first-child{font-size:1.6rem;font-style:italic}
+.w{opacity:0;transition:opacity 1s}.w.in{opacity:1}
+.fin{font:italic clamp(1.25rem,4.6vw,1.75rem)/1.55 'Cormorant Garamond',serif;max-width:620px}.fin p{margin:0 0 1em}
+.cake{position:relative;width:260px;height:230px;margin:30px auto 10px}
+.cake .l{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 -8px 12px rgba(0,0,0,.2),inset 0 6px 0 rgba(255,255,255,.35)}
+.l1{bottom:18px;width:240px;height:62px;background:linear-gradient(#a83a5c,#6b1634)}.l2{bottom:80px;width:184px;height:54px;background:linear-gradient(#f4b6c2,#d98aa0)}.l3{bottom:134px;width:128px;height:46px;background:linear-gradient(#fdf3e7,#e9d2b6)}
+.cake .pl{position:absolute;bottom:0;left:0;right:0;height:22px;border-radius:50%;background:linear-gradient(#e8c987,#a8873f);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cd{position:absolute;bottom:178px;width:9px;height:38px;border-radius:3px;background:repeating-linear-gradient(#fff 0 6px,var(--p) 6px 12px);cursor:pointer;border:0;padding:0}
+.fl{position:absolute;left:50%;bottom:100%;margin:0 0 3px -7px;width:14px;height:24px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(#fff,#ffd36b 45%,#ff8a3d);box-shadow:0 0 22px 6px rgba(255,180,70,.6);animation:fk .18s infinite alternate;transition:.5s;transform-origin:bottom}
+@keyframes fk{to{transform:scale(.88,1.1) rotate(4deg)}}
+.cd.blow .fl{animation:bw .5s infinite alternate}@keyframes bw{to{transform:rotate(-40deg) scaleY(.6)}}
+.cd.off .fl{opacity:0;transform:scale(0)}
+#wt{font:italic 1.6rem/1.4 'Cormorant Garamond',serif;color:var(--p);min-height:4em;max-width:520px;margin:10px auto}
+.gift{position:relative;width:170px;height:170px;margin:30px auto;cursor:pointer;animation:bob 3s infinite}
+.gift .bx,.gift .ld{position:absolute;left:0;right:0;background:linear-gradient(#b8456b,#6b1634);box-shadow:0 0 50px rgba(244,182,194,.5)}
+.gift .bx{bottom:0;height:120px;border-radius:0 0 10px 10px}.gift .ld{top:10px;height:44px;left:-8px;right:-8px;border-radius:8px;background:linear-gradient(#d0577a,#8a2447);transition:transform 1s;z-index:2}
+.gift i{position:absolute;left:50%;width:22px;margin-left:-11px;top:10px;bottom:0;background:var(--g);z-index:3;transition:transform 1s}
+.gift.open .ld,.gift.open i{transform:translateY(-90px) rotate(-14deg)}.gift.open{animation:none}
+.gift.open::after{content:"";position:absolute;left:10px;right:10px;top:-60px;height:130px;background:radial-gradient(ellipse at bottom,rgba(255,236,170,.9),transparent 70%)}
+#ily{font:600 clamp(2.6rem,12vw,6rem)/1 'Cormorant Garamond',serif;color:var(--p);text-shadow:0 0 20px #f4b6c2,0 0 60px #e0405f,0 0 100px #b8456b;margin:24px 0 8px;animation:fi 3s,glow 3s infinite alternate}
+.ghost{background:none;border:0;color:var(--c);opacity:.35;font:.8rem Inter;cursor:pointer;margin-top:16px}.ghost:hover{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
-<body>
+<body class="door">
+<canvas id="fx"></canvas>
+<div id="moon" title="" role="img" aria-label="Moon"></div>
+<nav id="hud"><div id="dots"></div></nav>
+<button id="mus" aria-label="Music on or off">♪</button>
+<button id="love" aria-label="Tap for a little love">♥</button>
+<div id="toast" role="status"></div>
+<div id="modal"><div class="glass"><span id="mt"></span><small>tap anywhere to close</small></div></div>
 
-<div id="starfield"></div>
-<div id="stardustLayer"></div>
+<main>
+<!-- Chapter 1 -->
+<section class="ch on show" id="s0"><div class="box">
+<h1>Hey, you... yes, <em>YOU.</em> ❤️</h1>
+<p style="margin-top:22px">Someone has created a little world for you.<br>But this world is locked, and only one person can enter.</p>
+<input id="pw" placeholder="Enter the secret name..." autocomplete="off" autocapitalize="off" aria-label="Secret name">
+<br><button class="btn" id="unlock">Unlock My Little Universe ✨</button>
+<p id="err" role="alert"></p></div></section>
 
-<!-- SCREEN 0 : WELCOME -->
-<section class="screen active" id="screen-0">
-  <div class="card">
-    <span class="eyebrow">Ek Khaas Khat</span>
-    <h1 class="title">Ek Chhoti Si Surprise... 💖</h1>
-    <p class="lead">Kal tak hum sirf baat karte the... aur aaj tum meri life ka sabse khoobsurat hissa ban chuki ho. ❤️</p>
-    <p class="lead">Sach kahun to mujhe abhi bhi yakeen nahi hota ki tumne "Haan" keh diya.</p>
-    <p class="lead">Isliye maine socha ki hamari new beginning ke liye ek chhota sa surprise hona chahiye... sirf tumhare liye. 🌸</p>
-    <button class="btn" onclick="goTo(1)">Chalo Dekhte Hain →</button>
-  </div>
-</section>
+<!-- Chapter 2 -->
+<section class="ch" id="s1"><div class="box">
+<div id="intro"><div class="age" id="age"></div><h1 id="hb"></h1>
+<p class="serif" style="font-size:1.4rem;margin-top:18px">Today, the universe has one very special reason to shine a little brighter.</p>
+<div style="font-size:3rem;filter:drop-shadow(0 0 20px #e8c987)">🎂</div>
+<button class="btn" id="start">Start Our Little Story →</button></div>
+<div id="seq"></div></div></section>
 
-<!-- SCREEN 1 : OUR BEGINNING -->
-<section class="screen" id="screen-1">
-  <div class="card">
-    <span class="eyebrow">Pehla Sitara</span>
-    <h2 class="title">Hamari Kahani Bas Abhi Shuru Hui Hai...</h2>
-    <ul class="story-list">
-      <li>🌸 Shayad hum abhi ek dusre ko itna nahi jaante...</li>
-      <li>😊 Lekin jitni bhi baat hui hai, har ek baat special lagi.</li>
-      <li>💖 Tumhari smile aur tumhara nature dil ko bahut achha laga.</li>
-      <li>✨ Aur kal ka din... meri life ke sabse yaadgaar dinon me se ek ban gaya.</li>
-    </ul>
-    <p class="lead">Abhi to ye sirf shuruaat hai...<br>Main chahta hoon ki aage aur bhi bahut saari yaadein hum saath banayein. ❤️</p>
-    <button class="btn" onclick="goTo(2)">Aage Chalein →</button>
-  </div>
-</section>
+<!-- Chapter 3 -->
+<section class="ch" id="s2"><div style="width:100%"><h2>A timeline of us</h2><p class="hint">swipe to see our photos</p>
+<div class="rail" id="tl"></div><button class="btn" data-go="3">Continue →</button></div></section>
 
-<!-- SCREEN 2 : WHAT I LIKE -->
-<section class="screen" id="screen-2">
-  <div class="card">
-    <span class="eyebrow">Dusra Sitara</span>
-    <h2 class="title">Tumhari Kuch Baatein Jo Mujhe Bahut Pasand Hain</h2>
-    <ul class="likes-list">
-      <li>💗 Tumhari smile</li>
-      <li>🌸 Tumhara simple aur pyara nature</li>
-      <li>🥹 Tumhari innocence</li>
-      <li>✨ Aur sabse zyada... tumhara meri life me aana.</li>
-    </ul>
-    <p class="lead">Main ye nahi keh sakta ki main perfect hoon...<br>Lekin itna zarur keh sakta hoon ki main hamesha tumhari respect aur care karunga. ❤️</p>
-    <button class="btn" onclick="goTo(3)">Aage Chalein →</button>
-  </div>
-</section>
+<!-- Chapter 4 -->
+<section class="ch" id="s3"><div class="glass" id="qz"></div></section>
 
-<!-- SCREEN 3 : PHOTO -->
-<section class="screen" id="screen-3">
-  <div class="card">
-    <span class="eyebrow">Teesra Sitara</span>
-    <h2 class="title">Ye Muskaan Hamesha Aisi Hi Rahe...</h2>
-    <div class="photo-frame">
-      <!-- Replace pphoto.jpeg with the actual photo file placed in the same folder -->
-      <img src="pphoto.jpeg" onerror="this.style.display='none'; this.parentElement.innerHTML='Yahan uski photo lagayein 📷<br><small>(pphoto.jpeg is placeholder)</small>'">
-    </div>
-    <p class="lead">Har baar jab tumhari photo dekhta hoon...<br>Dil bas ek hi dua karta hai...<br>Ki tum hamesha isi tarah khush raho. 🌸</p>
-    <p class="lead">Aur agar kabhi tum udaas ho...<br>To us smile ko wapas lane ki wajah main banna chahta hoon. ❤️</p>
-    <button class="btn" onclick="goTo(4)">Ek Aakhri Baat Kehni Hai →</button>
-  </div>
-</section>
+<!-- Chapter 5 -->
+<section class="ch" id="s4"><div style="width:100%;display:flex;flex-direction:column;align-items:center"><h2>7 little things I love about you ❤️</h2><p class="hint">tap each one</p>
+<div id="lv"></div><button class="btn" data-go="5">Continue →</button></div></section>
 
-<!-- SCREEN 4 : PROPOSAL -->
-<section class="screen" id="screen-4">
-  <div class="card">
-    <span class="eyebrow">Chautha Sitara</span>
-    <h2 class="madam">Will You Be My Madam Ji? 🥹❤️</h2>
-    <p class="lead">Kal tumne "Haan" kehkar meri duniya hi badal di...<br>Par aaj main ek aur promise lena chahta hoon...</p>
-    <p class="lead">Kya tum meri Madam Ji bankar hamesha meri life ka hissa rahogi?</p>
-    <div class="question-buttons" id="qBox">
-      <button class="btn" id="yesBtn" onclick="goTo(5)">Yes 💖</button>
-      <button class="btn" id="noBtn" onmouseover="dodge(event)" ontouchstart="dodge(event)">No</button>
-    </div>
-  </div>
-</section>
+<!-- Chapter 6 -->
+<section class="ch" id="s5"><div style="width:100%"><h2>There are things I don't always say...</h2>
+<p class="hint">Tap the stars. Some are shy. Some need more than one tap. <span id="cnt">0</span> found</p>
+<div id="sky" style="margin:auto"></div><button class="btn" data-go="6">Continue →</button></div></section>
 
-<!-- SCREEN 5 : FINAL -->
-<section class="screen" id="screen-5">
-  <div class="card">
-    <div id="heartWrap">
-      <svg viewBox="0 0 100 90" width="100%">
-        <path id="heartPath" d="M50 82 C 10 55, -5 25, 20 12 C 38 2, 50 18, 50 24 C 50 18, 62 2, 80 12 C 105 25, 90 55, 50 82 Z"/>
-      </svg>
-    </div>
-    <h1 class="title">Thank You... Madam Ji ❤️</h1>
-    <div class="stanza">
-      <p class="lead">Mujhe pata hai...<br>Abhi hamari journey bas shuru hui hai.</p>
-    </div>
-    <div class="stanza">
-      <p class="lead">Abhi bahut kuch jaana baaki hai...<br>Bahut saari memories banana baaki hain...<br>Bahut saari selfies...<br>Bahut saari hasi...<br>Aur bahut saare moments jo sirf hum dono ke honge.</p>
-    </div>
-    <div class="stanza">
-      <p class="lead">Main bas itna promise karta hoon...<br>Main hamesha tumhari respect karunga,<br>Tumhari care karunga,<br>Aur har situation me tumhare saath khada rahunga.</p>
-    </div>
-    <div class="stanza">
-      <p class="lead">Thank you meri life me aane ke liye. ❤️<br>I am really lucky to have you.</p>
-    </div>
-    <p class="lead" style="color:var(--gold);">🌸 Happy Beginning, Madam Ji. 🌸<br>I Love You. ❤️</p>
+<!-- Chapter 7 -->
+<section class="ch" id="s6"><div style="width:100%;display:flex;flex-direction:column;align-items:center">
+<div id="envw"><h2 style="margin-bottom:34px">A letter that is only yours</h2>
+<div class="env" id="env"><div class="back"></div><div class="pp"></div><div class="seal"></div><div class="flap"></div><div class="front"></div></div>
+<button class="btn" id="ol">Open the letter ❤️</button></div>
+<article class="glass paper" id="paper" hidden><div id="lt"></div><div style="text-align:center"><button class="btn" id="lnext" hidden data-go="7">Continue →</button></div></article></div></section>
 
-    <div style="margin-top:22px; text-align:left;">
-      <span class="eyebrow" style="text-align:center; display:block;">Ek Chhota Sa Jawaab</span>
-      <p class="lead" style="text-align:center;">Agar tumhare dil mein bhi kuch kehna ho... yahan likh do. 💌</p>
-      <textarea class="msg-box" id="msgInput" placeholder=" waiting..."></textarea>
-      <div style="text-align:center;">
-        <button class="btn" id="sendBtn" onclick="sendMessage()"> 💌</button>
-      </div>
-      <p class="msg-status" id="msgStatus" style="text-align:center;"></p>
-    </div>
+<!-- Chapter 8 -->
+<section class="ch" id="s7"><div><h2>One wish. Just for you.</h2>
+<div class="cake" id="cake"><div class="pl"></div><div class="l l1"></div><div class="l l2"></div><div class="l l3"></div></div>
+<p class="hint">tap a candle to light it again</p>
+<p id="wt"></p><button class="btn" id="wishbtn">Make a Wish ✨</button><br><button class="btn" data-go="8" id="wnext" hidden>Continue →</button></div></section>
 
-    <p class="signature-line">Made with ❤️ just for you.</p>
-  </div>
-</section>
+<!-- Chapter 9 -->
+<section class="ch" id="s8"><div style="display:flex;flex-direction:column;align-items:center">
+<div id="gwrap"><h2>You have reached the end of this little universe...</h2>
+<p class="serif" style="font-size:1.5rem;margin-top:10px">But I saved one last thing for you.</p>
+<div class="gift" id="gift" role="button" aria-label="Gift box"><div class="bx"></div><div class="ld"></div><i></i></div>
+<button class="btn" id="og">Open Your Final Gift 🎁</button></div>
+<div class="fin" id="fm"></div>
+<div id="end" hidden><div id="ily">I LOVE YOU ❤️</div><p class="serif" style="font-size:1.4rem;color:var(--g)">Made with love. Only for you.</p>
+<button class="btn" id="replay">Replay the experience ↺</button><br><button class="ghost" id="psst">psst... one more thing</button></div></div></section>
+</main>
 
 <script>
-  // ===== IMPORTANT: Paste your Formspree endpoint here =====
-  // 1. Go to formspree.io -> sign up free -> New Form
-  // 2. Copy the endpoint that looks like: https://formspree.io/f/xxxxxxxx
-  // 3. Paste it below, replacing YOUR_FORM_ENDPOINT
-  const FORM_ENDPOINT = "https://formspree.io/f/maqrzwzz";
+/* ===========================================================
+   EDIT EVERYTHING HERE. Don't touch the code below it.
+   =========================================================== */
+const CONFIG={
+  herName:"Prachi",
+  nickname:"madam ji",          // the PASSWORD (not case sensitive; "madamji" also works)
+  age:"",                       // e.g. "22". Leave "" to hide
+  yourName:"Yash",
+  audio:"jiyara.mp3",                     // e.g. "music.mp3" (put the file next to index.html). Empty = soft built-in melody
+  wrongHint:"Hmm... yeh woh secret nahi hai jo main dhoondh raha tha. Woh naam try karo jo main sirf tumhe bulane ke liye use karta hoon. ❤️",
 
-  const total = 6;
-  let current = 0;
+  // PHOTOS: put images in a folder named "photos" and write e.g. photo:"photos/first-talk.jpg". Empty = placeholder
+  memories:[
+    {photo:"photos/img.jpeg",caption:"Love You Madam ji"},
+    {photo:"photos/img1.jpeg",caption:"Love You Bettu"},
+    {photo:"photos/img2.jpeg",caption:"Love You Moto"},
+    {photo:"photos/img3.jpeg",caption:"Love You Kuchupuchu"},
+    {photo:"photos/img4.jpeg",caption:"Love You My preety Girl"}
+  ],
 
-  function goTo(n){
-    document.getElementById('screen-'+current).classList.remove('active');
-    document.getElementById('screen-'+n).classList.add('active');
-    current = n;
+  // quiz: each option = [answer text, playful reaction]. Everything is editable, any number of options (3-4 recommended)
+  quiz:[
+    {q:"What would our perfect little date look like?",o:[["Sunset walk and street food","Good answer. I'm already hungry and happy."],["Movie night with way too many snacks","Blankets, snacks, zero plans. Perfect."],["A spontaneous drive with no destination","Yes. The best plans are no plans."],["Cooking something badly together","Burnt, but loved. Accepted."]]},
+    {q:"Who is more likely to start a silly argument and then laugh?",o:[["Me, obviously","Honest. I respect it."],["You, 100%","Rude. Probably accurate."],["Both of us, instantly","Teamwork makes the dream work."]]},
+    {q:"If we could disappear for one day, where would we go?",o:[["Somewhere by the sea","Salt air, your laugh. Sold."],["A cosy cabin in the hills","Tea, blankets, no signal."],["A big new city to get lost in","Adventure mode: unlocked."],["Honestly, anywhere with you","Okay, that's cheating. A sweet kind of cheating."]]},
+    {q:"What is my favourite thing about spending time with you?",o:[["How easy it feels","That's it. That's the one."],["How much we laugh","Also very true."],["How I can just be myself","Exactly that."],["All of it. Can't pick.","Correct, and slightly unfair."]]},
+    {q:"What would I choose: a fancy date or a simple day with you?",o:[["Fancy date","Candles, dressing up. A nice thought."],["Simple day with you","Ding ding ding. Every time."],["Both, but you pick the food","Smart. Dangerous. Accepted."]]}
+  ],
+  quizEnd:"Congratulations! You officially know us a little too well... or maybe you just know how to read my heart. ❤️",
 
-    if(n === 5){
-      document.getElementById('heartWrap').classList.add('draw');
-      launchStardust();
-    }
-  }
+  loves:[
+    ["Your smile","There are days when your smile is the only thing that can make everything feel okay."],
+    ["Your heart","I love how much beauty there is in the way you care."],
+    ["Your voice","Even an ordinary conversation with you can become my favourite part of the day."],
+    ["Your presence","You don't always have to do anything. Just being there is enough."],
+    ["Your little habits","Some of the smallest things you do are the things I remember the most."],
+    ["Your strength","I hope you always remember how strong, special and capable you are."],
+    ["Simply you","If I had to choose all over again, I would still want to know you."]
+  ],
 
-  // starfield
-  const starEl = document.getElementById('starfield');
-  for(let i=0;i<70;i++){
-    const s = document.createElement('div');
-    s.className = 'star';
-    const size = 1 + Math.random()*2;
-    s.style.width = size + 'px';
-    s.style.height = size + 'px';
-    s.style.left = Math.random()*100 + 'vw';
-    s.style.top = Math.random()*100 + 'vh';
-    s.style.animationDuration = (2 + Math.random()*3) + 's';
-    s.style.animationDelay = (Math.random()*3) + 's';
-    starEl.appendChild(s);
-  }
-  function spawnShootingStar(){
-    const s = document.createElement('div');
-    s.className = 'shooting-star';
-    s.style.left = (40 + Math.random()*50) + 'vw';
-    s.style.top = (Math.random()*30) + 'vh';
-    starEl.appendChild(s);
-    setTimeout(()=> s.remove(), 2500);
-  }
-  setInterval(spawnShootingStar, 5000);
-  setTimeout(spawnShootingStar, 1200);
+  // x/y = position in % of the sky. taps = taps needed. hidden = a tiny shy star
+  secrets:[
+    {msg:"If I could pause one moment, it would be one of those moments when you are laughing without even realizing it.",x:12,y:14},
+    {msg:"You deserve happiness that doesn't need to be explained.",x:72,y:24},
+    {msg:"Even on your difficult days, please don't forget how amazing you are.",x:40,y:52,taps:3},
+    {msg:"Somehow, you became a part of my favourite thoughts.",x:18,y:72},
+    {msg:"This website may end, but my wishes for your happiness don't.",x:82,y:80,hidden:true}
+  ],
+  moonEgg:"Okay, you found the secret secret. I knew you were curious. 😂❤️",
+  secretButton:"Happy Birthday, my love! ❤️🥹 Pata hai, tum meri life ka woh hissa ho jise main kabhi khona nahi chahta. Tumhari smile, tumhari baatein aur tumhara saath mere liye bahut मायने rakhta hai. Bas yahi chahta hoon ki tum hamesha khush raho, tumhare saare sapne poore hon aur main tumhari har khushi ki wajah ban sakun. Life mein chahe kuch bhi ho, main hamesha tumhare saath rehna chahta hoon. Thank you meri life mein hone ke liye. I love you more than words can ever express. ❤️🫂",
 
-  // dodging No button
-  const qBox = document.getElementById('qBox');
-  const noBtn = document.getElementById('noBtn');
-  const yesBtn = document.getElementById('yesBtn');
-  let yesScale = 1;
+  letter:[
+    "Hey, birthday girl... ya kahun, madam ji...",
+    "Pata nahi main apni saari feelings perfectly bata paunga ya nahi, but aaj socha ki koshish toh karni chahiye...",
+    "Sach bolun toh tum ordinary moments ko bhi better bana deti ho. Ek normal din, ek random baat, ya bas thodi si chup... tumhare saath sab kuch thoda halka aur achha lagta hai. Shayad tumhe khud yeh hamesha dikhta nahi, but mujhe dikhta hai. Main bolta kam hoon, notice zyada karta hoon.",
+    "Main tumhari presence ki value karta hoon. Tumhara care karne ka tareeka, tumhara bilkul apne jaisa hona... yeh sab cheezein kisi ki nazar se chhoot nahi jaati, kam se kam meri se toh nahi.",
+    "Is saal ke liye meri wish simple hai. Jin dino mann bhaari ho, un dino sukoon mile. Aisi hasi mile jo achanak aa jaaye. Apni speed se aage badhne ki jagah mile. Aur woh confidence mile jise kisi ki approval ki zaroorat na ho.",
+    "Please kabhi apni worth pe shak mat karna. Jis din lage ki tum kaafi nahi ho, yaad rakhna ki tum kaafi thi, usse bhi pehle jab tumne iske baare mein sochna shuru kiya.",
+    "Apne dreams ke peeche jaati rehna, un chhote dreams ke bhi jo tum zor se bolti nahi. Aur muskurati rehna. Isliye nahi ki zaroori hai, bas isliye ki woh tumhari sabse achhi baaton mein se ek hai.",
+    "Happy birthday, madam ji. Main sach mein khush hoon ki tum ho, aur khush hoon ki main tumhe jaanta hoon.",
+    "Yours, "+"Yash"
+  ],
 
-  function dodge(e){
-    e.preventDefault();
-    const boxRect = qBox.getBoundingClientRect();
-    const btnRect = noBtn.getBoundingClientRect();
-    const maxX = boxRect.width - btnRect.width;
-    const maxY = boxRect.height - btnRect.height;
-    const newX = Math.max(0, Math.random()*maxX);
-    const newY = Math.max(0, Math.random()*maxY - 10);
-    noBtn.style.position = 'absolute';
-    noBtn.style.left = newX + 'px';
-    noBtn.style.top = newY + 'px';
+  wish:"Tumhari har wish is saal tumhare paas wapas laut ke aaye. Happy Birthday, madam ji. ❤️",
 
-    yesScale = Math.min(yesScale + 0.08, 1.6);
-    yesBtn.style.transform = 'scale(' + yesScale + ')';
-  }
+  finale:[
+    "Out of all the beautiful things this world has to offer, I am grateful that somehow, in this little corner of life, I got to know YOU.",
+    "I hope this year gives you a thousand reasons to smile, the courage to chase every dream you've ever had, peace on the days you need it, and people who remind you how precious you are.",
+    "And whenever life feels a little too much, I hope you remember that there is someone who will always wish the very best for you.",
+    "Happy Birthday, my favourite person. ❤️",
+    "Keep smiling. Keep being you.",
+    "And never forget... you are someone's favourite notification, favourite thought, and favourite smile."
+  ],
 
-  // stardust burst for final screen
-  function launchStardust(){
-    const layer = document.getElementById('stardustLayer');
-    const colors = ['#ff9fb8', '#ff7aa2', '#fff3ee'];
-    for(let i=0;i<60;i++){
-      const c = document.createElement('div');
-      c.className = 'stardust';
-      c.style.left = Math.random()*100 + 'vw';
-      c.style.background = colors[Math.floor(Math.random()*colors.length)];
-      c.style.boxShadow = '0 0 6px 1px ' + colors[Math.floor(Math.random()*colors.length)];
-      c.style.animationDuration = (3 + Math.random()*2.5) + 's';
-      layer.appendChild(c);
-      setTimeout(()=> c.remove(), 6000);
-    }
-  }
+  compliments:["Tum kisi bhi aasmaan se zyada pyaari lagti ho.","Tumhari hasi ka sound top-tier hai.","Tum mushkil dino ko bhi soft bana deti ho.","Apne aap pe proud hona bilkul allowed hai.","Tumhe jaanna kisi ki luck hai. (Meri.)","Tum jitna sochti ho, usse zyada achha kar rahi ho."]
+};
+/* ============================ ENGINE ============================ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,rm?30:ms));
+const C=CONFIG;let tt;
+function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+function secret(m){$('#mt').textContent=m;$('#modal').classList.add('on')}
+$('#modal').onclick=()=>$('#modal').classList.remove('on');
 
-  // silent message send via Formspree
-  async function sendMessage(){
-    const input = document.getElementById('msgInput');
-    const status = document.getElementById('msgStatus');
-    const btn = document.getElementById('sendBtn');
-    const text = input.value.trim();
+/* --- canvas: stars, petals, hearts, fireworks, confetti, fireflies --- */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,S=[],F=[],B=[],FL=[];const mode={petals:14,fw:false,fly:0};
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:Math.min(150,W/5|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,t:Math.random()*6}))}
+addEventListener('resize',rs);rs();
+const R=Math.random;
+function burst(x,y,n=40,cols=['#e8c987','#f4b6c2','#fff'],g=.04,sp=4){if(rm)return;for(let i=0;i<n;i++){const a=R()*6.28,v=R()*sp+1;B.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:cols[i%cols.length],g,r:R()*2+1})}}
+function confetti(){if(rm)return;for(let i=0;i<130;i++)B.push({x:W/2,y:H*.62,vx:(R()-.5)*15,vy:-R()*14-3,l:1.7,c:['#f4b6c2','#e8c987','#b8456b','#fdf3e7'][i%4],g:.26,r:R()*3+2,sq:1})}
+(function loop(t){cx.clearRect(0,0,W,H);
+ S.forEach(s=>{cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+s.t));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill()});
+ if(!rm)while(F.length<mode.petals)F.push({x:R()*W,y:-20,vx:(R()-.5)*.6,vy:R()*.7+.3,s:R()*10+9,a:R()*6,h:R()<.45,c:R()<.5?'#f4b6c2':'#e8a0b4'});
+ F.forEach(p=>{p.x+=p.vx+Math.sin(p.a+=.02)*.5;p.y+=p.vy;cx.fillStyle=p.c;cx.globalAlpha=.6;
+  if(p.h){cx.font=p.s+'px serif';cx.fillText('♥',p.x,p.y)}else{cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.beginPath();cx.ellipse(0,0,p.s/2,p.s/3.5,0,0,6.28);cx.fill();cx.restore()}});
+ F=F.filter(p=>p.y<H+30);
+ B.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.l-=.012;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;if(p.sq)cx.fillRect(p.x,p.y,p.r*2,p.r);else{cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill()}});
+ B=B.filter(p=>p.l>0);
+ while(FL.length<mode.fly)FL.push({x:R()*W,y:R()*H,a:R()*6});if(FL.length>mode.fly)FL.length=mode.fly;
+ cx.shadowBlur=16;cx.shadowColor='#e8c987';cx.fillStyle='#ffe9a8';
+ FL.forEach(f=>{f.a+=.015;f.x+=Math.cos(f.a)*.7;f.y+=Math.sin(f.a*1.3)*.7;cx.globalAlpha=.5+.5*Math.sin(t/400+f.a*3);cx.beginPath();cx.arc(f.x,f.y,2.4,0,6.28);cx.fill()});
+ cx.shadowBlur=0;cx.globalAlpha=1;requestAnimationFrame(loop)})(0);
+setInterval(()=>{if(mode.fw&&!document.hidden)burst(R()*W,R()*H*.5+30,55,['#e8c987','#f4b6c2','#fdf3e7'],.03,5)},1400);
 
-    if(!text){
-      status.textContent = "Pehle kuch likho na 🥺";
-      return;
-    }
+/* --- music: your file, or a soft built-in melody --- */
+let vol=.45,on=false,aEl,ac,mg,tk,ni=0;
+const NOTES=[261.6,329.6,392,523.3,440,349.2,392,293.7];
+function setVol(v){vol=v;if(aEl)aEl.volume=v;if(mg)mg.gain.value=v*.6}
+function note(){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=NOTES[ni++%8];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.1);g.gain.exponentialRampToValueAtTime(.001,t+2.6);o.connect(g);g.connect(mg);o.start();o.stop(t+2.7)}
+function music(s){on=s;$('#mus').classList.toggle('mute',!s);
+ if(C.audio){aEl=aEl||Object.assign(new Audio(C.audio),{loop:true});aEl.volume=vol;s?aEl.play().catch(()=>{}):aEl.pause();return}
+ try{if(s){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!mg){mg=ac.createGain();mg.connect(ac.destination)}mg.gain.value=vol*.6;ac.resume();if(!tk)tk=setInterval(note,1200)}else{clearInterval(tk);tk=0;ac&&ac.suspend()}}catch(e){}}
+$('#mus').onclick=()=>music(!on);
 
-    if(FORM_ENDPOINT.includes("YOUR_FORM_ENDPOINT")){
-      status.textContent = "Setup abhi baaki hai (Formspree endpoint add karo).";
-      return;
-    }
+/* --- scenes --- */
+const sc=$$('.ch'),ini={};let cur=0,max=0,busy=false,mc=0,mcT;
+function dots(){const d=$('#dots');d.innerHTML='';sc.forEach((_,i)=>{const b=el('button',(i==cur?'cur ':'')+(i<=max?'ok':''));b.disabled=i>max||i==0;b.textContent=i==cur?'★':'';b.setAttribute('aria-label','Chapter '+(i+1));b.onclick=()=>go(i);d.append(b)})}
+function go(i){if(busy||i==cur)return;busy=true;const o=sc[cur];o.classList.remove('show');setTimeout(()=>o.classList.remove('on'),650);
+ cur=i;max=Math.max(max,i);
+ setTimeout(()=>{const n=sc[i];n.classList.add('on');n.scrollTop=0;void n.offsetWidth;n.classList.add('show');
+  document.body.classList.remove('door','warm');mode.petals=14;mode.fw=false;mode.fly=0;setVol(.45);
+  ini[i]&&ini[i]();dots();busy=false},700)}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+$('#love').onclick=e=>{toast(C.compliments[R()*C.compliments.length|0]);burst(innerWidth-40,innerHeight-40,24,['#f4b6c2','#e0405f'],.02,3)};
+$('#moon').onclick=()=>{if(cur<1)return;mc++;clearTimeout(mcT);mcT=setTimeout(()=>mc=0,2200);if(mc>=5){mc=0;secret(C.moonEgg);burst(60,80,60)}};
 
-    btn.disabled = true;
-    status.textContent = " 💫";
+/* reveal text word by word (tap the text to show it all) */
+function reveal(box,paras,ms){return new Promise(res=>{box.innerHTML='';const ws=[];paras.forEach(t=>{const p=el('p');t.split(' ').forEach(w=>{const s=el('span','w',w+' ');p.append(s);ws.push(s)});box.append(p)});let i=0,h;const done=()=>{clearInterval(h);ws.forEach(s=>s.classList.add('in'));res()};h=setInterval(()=>{if(i>=ws.length)return done();ws[i++].classList.add('in')},rm?0:ms);box.onclick=done})}
 
-    try{
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Accept": "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, source: "Sitaron Ki Kahani page" })
-      });
+/* Chapter 1: unlock */
+let unlocked=false;
+function unlock(){if(unlocked)return;const norm=x=>x.toLowerCase().replace(/\s+/g,'');const v=norm($('#pw').value);
+ if(v===norm(C.nickname)){unlocked=true;music(true);const r=$('#unlock').getBoundingClientRect();burst(r.x+r.width/2,r.y,110,undefined,.02,6);
+  const b=$('#s0 .box');b.style.transition='opacity .8s';b.style.opacity=0;
+  setTimeout(()=>{b.innerHTML="<h1>Well, of course it's you.<br>Who else could it possibly be? ❤️</h1>";b.style.opacity=1},900);
+  setTimeout(()=>go(1),5200)}
+ else{const e=$('#err'),p=$('#pw');e.textContent=C.wrongHint;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}}
+$('#unlock').onclick=unlock;$('#pw').onkeydown=e=>{if(e.key==='Enter')unlock()};
 
-      if(res.ok){
-        status.textContent = " 💖";
-        input.value = "";
-        input.disabled = true;
-        btn.textContent = "💖✓";
-      } else {
-        status.textContent = "Kuch gadbad ho gayi, dobara try karo.";
-        btn.disabled = false;
-      }
-    } catch(err){
-      status.textContent = "Network issue, dobara try karo.";
-      btn.disabled = false;
-    }
-  }
+/* Chapter 2: birthday */
+ini[1]=()=>{mode.fw=true;$('#hb').innerHTML=`Happy Birthday,<br><span>${C.herName}</span> ❤️`;
+ const a=$('#age');a.textContent=C.age;a.style.display=C.age?'':'none';
+ $('#intro').style.display='';$('#seq').innerHTML='';
+ if(!$$('.bl').length)for(let i=0;i<8;i++){const b=el('div','bl');b.style.cssText=`left:${5+i*12}%;color:${['#f4b6c2','#e8c987','#b8456b','#fdf3e7'][i%4]};background:radial-gradient(circle at 30% 30%,#fff8,currentColor);animation-duration:${11+R()*8}s;animation-delay:${-R()*14}s`;document.body.append(b)}};
+$('#start').onclick=async()=>{$('#intro').style.display='none';const q=$('#seq');
+ for(const l of["One beautiful soul...","One million little reasons to smile...","And one person who makes my world feel different..."]){q.innerHTML=`<p class="sq">${l}</p>`;await wait(2900)}
+ q.innerHTML='<h1 class="you">That person is <b>YOU.</b></h1><button class="btn" id="c2">Continue →</button>';burst(W/2,H/2,90,undefined,.02,6);$('#c2').onclick=()=>go(2)};
+const hideBalloons=()=>$$('.bl').forEach(b=>b.style.display=cur==1?'':'none');
+setInterval(hideBalloons,500);
+
+/* Chapter 3: timeline */
+ini[2]=()=>{const r=$('#tl');if(r.children.length)return;
+ C.memories.forEach((m,i)=>{const d=el('div','pol');d.style.setProperty('--r',(i%2?2:-2)+'deg');d.style.cursor='default';d.style.height='350px';
+  d.innerHTML=`<div class="in"><div class="fr"><div class="ph" style="height:265px">${m.photo?`<img src="${m.photo}" alt="">`:'<span>Your photo here</span>'}</div><h3 style="font-size:1.5rem;text-align:center;margin-top:14px">${m.caption||''}</h3></div></div>`;
+  r.append(d)})};
+
+/* Chapter 4: quiz */
+let qi=0;
+function quiz(){const box=$('#qz'),Q=C.quiz[qi],n=C.quiz.length;let done=false;box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap');
+ const dts=`<div class="qd">${C.quiz.map((_,i)=>`<i class="${i<qi?'d':i==qi?'c':''}"></i>`).join('')}</div>`;
+ if(!Q){box.innerHTML=`${dts}<h2>${C.quizEnd}</h2><button class="btn" id="qa">Play again ↺</button> <button class="btn" data-go="4">Continue →</button>`;burst(W/2,H/2,80,undefined,.03,6);
+  $('#qa').onclick=()=>{qi=0;quiz()};$('[data-go]',box).onclick=()=>go(4);return}
+ box.innerHTML=`${dts}<h2>${Q.q}</h2><div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o[0]}</button>`).join('')}</div><p class="react"></p>`;
+ $$('.opt',box).forEach(b=>b.onclick=()=>{if(done)return;done=true;b.classList.add('pick');$('.react',box).textContent=Q.o[b.dataset.i][1];
+  const r=b.getBoundingClientRect();burst(r.x+r.width/2,r.y,20,['#f4b6c2','#e0405f'],.03,3);
+  const nx=el('button','btn',qi<n-1?'Next →':'See my result ✨');nx.style.marginTop='4px';nx.onclick=()=>{qi++;quiz()};box.append(nx)})}
+ini[3]=()=>{qi=0;quiz()};
+
+/* Chapter 5: seven things */
+ini[4]=()=>{const g=$('#lv');if(g.children.length)return;let fl=new Set();
+ C.loves.forEach((l,i)=>{const d=el('div','lv');d.style.animationDelay=-i*.8+'s';d.style.setProperty('--h',[340,42,350,38,325,18,355][i%7]);
+  d.innerHTML=`<div class="in"><div class="fr"><b>${i+1}</b><h3>${l[0]}</h3></div><div class="bk"><p>${l[1]}</p></div></div>`;
+  d.onclick=()=>{d.classList.toggle('f');const r=d.getBoundingClientRect();burst(r.x+r.width/2,r.y+60,18,['#f4b6c2','#e8c987'],.02,3);fl.add(i);if(fl.size==C.loves.length){fl.add(-1);toast("All seven. There are more than seven, by the way. ❤️")}};g.append(d)})};
+
+/* Chapter 6: secrets */
+ini[5]=()=>{const sky=$('#sky');if(sky.children.length)return;const found=new Set();
+ C.secrets.forEach((s,i)=>{const b=el('button','sec'+(s.hidden?' hid':''),'✦');b.style.left=s.x+'%';b.style.top=s.y+'%';b.setAttribute('aria-label','A secret star');let n=0;const need=s.taps||1;
+  b.onclick=()=>{n++;if(n<need){b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');toast(`Still locked... ${need-n} more tap${need-n>1?'s':''}`,1400);return}
+   n=0;secret(s.msg);b.classList.add('open');found.add(i);$('#cnt').textContent=found.size}
+  sky.append(b)})};
+
+/* Chapter 7: letter */
+ini[6]=()=>{$('#envw').style.display='';$('#env').classList.remove('open');$('#paper').hidden=true;$('#lnext').hidden=true;$('#ol').style.visibility=''};
+$('#ol').onclick=async()=>{if($('#env').classList.contains('open'))return;$('#env').classList.add('open');$('#ol').style.visibility='hidden';setVol(.18);document.body.classList.add('warm');mode.petals=6;
+ await wait(2200);$('#envw').style.display='none';const p=$('#paper');p.hidden=false;p.style.animation='fi 1.5s';
+ const L=[...C.letter];L[L.length-1]=L[L.length-1].replace('Your Name',C.yourName);
+ await reveal($('#lt'),L,95);$('#lnext').hidden=false};
+$('#env').onclick=()=>$('#ol').click();
+
+/* Chapter 8: wish */
+const cd=[];let wishDone=false;
+ini[7]=()=>{const ck=$('#cake');if(!cd.length)[88,111,134].forEach(x=>{const c=el('button','cd','<span class="fl"></span>');c.style.left=x+'px';c.setAttribute('aria-label','Candle');c.onclick=()=>{c.classList.remove('off','blow');mode.fly=0;$('#wt').textContent=''};ck.append(c);cd.push(c)});
+ cd.forEach(c=>c.classList.remove('off','blow'));$('#wt').textContent='';$('#wnext').hidden=true;$('#wishbtn').textContent='Make a Wish ✨'};
+$('#wishbtn').onclick=async()=>{if(cd.every(c=>c.classList.contains('off')))cd.forEach(c=>c.classList.remove('off'));
+ cd.forEach(c=>c.classList.add('blow'));await wait(1000);
+ for(const c of cd){c.classList.remove('blow');c.classList.add('off');await wait(280)}
+ confetti();mode.fly=22;mode.fw=true;$('#wt').textContent=C.wish;$('#wishbtn').textContent='Make another wish ✨';$('#wnext').hidden=false};
+
+/* Chapter 9: final gift */
+let opened=false;
+ini[8]=()=>{opened=false;$('#gwrap').style.display='';$('#gift').classList.remove('open');$('#fm').innerHTML='';$('#end').hidden=true;$('#og').style.visibility=''};
+async function openGift(){if(opened)return;opened=true;$('#gift').classList.add('open');$('#og').style.visibility='hidden';setVol(.7);
+ mode.petals=45;mode.fw=true;mode.fly=14;burst(W/2,H/2,120,undefined,.02,7);
+ await wait(2600);$('#gwrap').style.display='none';
+ await reveal($('#fm'),C.finale,170);await wait(900);const e=$('#end');e.hidden=false;e.style.animation='fi 3s';burst(W/2,H/3,140,['#f4b6c2','#e0405f','#e8c987'],.02,7)}
+$('#og').onclick=openGift;$('#gift').onclick=openGift;
+$('#replay').onclick=()=>{opened=false;go(1)};
+$('#psst').onclick=()=>secret(C.secretButton);
+dots();
 </script>
-
 </body>
 </html>
